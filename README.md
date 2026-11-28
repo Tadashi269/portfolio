@@ -1,7 +1,7 @@
 # Portfolio
 
 Personal portfolio built with **Astro 5 + Tailwind 4**, with stepped scenes
-(GSAP + Observer): the background stays fixed, and each scroll gesture, swipe or
+(GSAP): the background stays fixed, and each scroll gesture, swipe or
 arrow key moves exactly one scene with a smooth transition. Fast or inertial
 scrolling can't skip scenes.
 
@@ -20,7 +20,7 @@ npm run build      # type-check + static build into dist/
 | Name, headline, bio, skills, timeline, socials | `src/data/site.ts` |
 | Colors (light + dark) | `src/styles/tokens.css` |
 | Fonts / base styles | `src/styles/global.css` |
-| Scene transition timing / feel (`OUT_DURATION`, `IN_DURATION`, `QUIET_MS`) | `src/scripts/scenes.ts` |
+| Scene transition timing / feel (`OUT_DURATION`, `IN_DURATION`, `TRIGGER_PX`, `GESTURE_GAP_MS`) | `src/scripts/scenes.ts` |
 | Fixed background (blob, ring, numeral, grain) | `src/components/ScrollStage.astro` |
 
 ## Add a project

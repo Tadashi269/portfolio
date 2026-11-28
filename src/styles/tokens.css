@@ -19,8 +19,7 @@
   --poly-base: #06070c;   /* what the shapes fade into */
   --poly-opacity: 1;
   --blob-opacity: 0.55;
-  --grain-opacity: 0.08;
-  --grain-blend: screen;
+  --grain-opacity: 0.05;
   color-scheme: dark;
 }
 
@@ -40,6 +39,5 @@
   --poly-opacity: 0.9;
   --blob-opacity: 0.6;
   --grain-opacity: 0.06;
-  --grain-blend: multiply;
   color-scheme: light;
 }
