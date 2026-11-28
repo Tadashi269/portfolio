@@ -1,0 +1,17 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { site } from '../data/site';
+---
+
+<header class="fixed inset-x-0 top-0 z-40">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-8">
+    <a href="/" class="font-display text-lg tracking-tight text-ink" aria-label={`${site.name}, home`}>
+      {site.name}<span class="text-accent">.</span>
+    </a>
+    <nav class="flex items-center gap-5 sm:gap-8">
+      <a href="/#about" data-jump="about" class="label link-underline hidden hover:text-ink sm:inline">About</a>
+      <a href="/#contact" data-jump="contact" class="label link-underline hover:text-ink">Contact</a>
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>

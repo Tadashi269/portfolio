@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../../components/Footer.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', (p) => !p.data.draft);
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, date, stack, tags, liveUrl, repoUrl, cover } = project.data;
+---
+
+<BaseLayout title={`${title} — ${site.name}`} description={summary}>
+  <article class="mx-auto max-w-6xl px-4 pt-32 pb-20 sm:px-8">
+    <p class="label">{date.getFullYear()} · {tags.join(' · ')}</p>
+    <h1 class="display mt-6 text-[clamp(2.5rem,7vw,5.5rem)]">{title}</h1>
+    <p class="mt-6 max-w-[52ch] text-xl leading-relaxed text-muted">{summary}</p>
+    <div class="mt-8 flex flex-wrap gap-6">
+      {liveUrl && <a href={liveUrl} class="label link-underline text-ink" target="_blank" rel="noopener">Live site ↗</a>}
+      {repoUrl && <a href={repoUrl} class="label link-underline text-ink" target="_blank" rel="noopener">Source ↗</a>}
+    </div>
+    <ul class="mt-10 flex flex-wrap gap-2 border-t border-rule pt-6">
+      {stack.map((s) => <li class="rounded-full border border-rule px-3 py-1 text-sm">{s}</li>)}
+    </ul>
+    {cover && <Image src={cover} alt="" class="mt-12 w-full rounded-sm border border-rule" />}
+    <div class="prose-content mt-14 max-w-[68ch]">
+      <Content />
+    </div>
+  </article>
+  <Footer />
+</BaseLayout>
+
+<style is:global>
+  .prose-content h2 { font-family: var(--font-display); font-size: 1.9rem; margin: 2.5rem 0 1rem; letter-spacing: -0.02em; }
+  .prose-content h3 { font-weight: 600; margin: 2rem 0 0.75rem; }
+  .prose-content p, .prose-content li { line-height: 1.75; color: var(--ink); margin-bottom: 1rem; }
+  .prose-content ul { list-style: disc; padding-left: 1.25rem; }
+  .prose-content a { color: var(--accent); text-decoration: underline; }
+  .prose-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface); padding: 0.1em 0.35em; border-radius: 3px; }
+  .prose-content pre { background: var(--surface); padding: 1rem; border-radius: 4px; overflow-x: auto; margin-bottom: 1.25rem; }
+  .prose-content img { border: 1px solid var(--rule); margin: 1.5rem 0; }
+</style>

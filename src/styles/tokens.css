@@ -1,0 +1,47 @@
+/*
+  Design tokens — Editorial Minimal.
+  To switch the whole look, change the values here (both light and dark blocks).
+*/
+:root {
+  --bg: #f5f1ea;
+  --surface: #ede7dc;
+  --ink: #1c1a17;
+  --muted: #6b645a;
+  --accent: #b4532a;
+  --accent-soft: #e8c3ad;
+  --rule: #d9d1c3;
+  --deco: rgb(28 26 23 / 0.16);
+  --blob-opacity: 0.8;
+  --grain-opacity: 0.08;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141311;
+    --surface: #1d1b18;
+    --ink: #ede8df;
+    --muted: #9a9286;
+    --accent: #e07a4f;
+    --accent-soft: #7a3a1f;
+    --rule: #2e2b26;
+    --deco: rgb(237 232 223 / 0.14);
+    --blob-opacity: 0.9;
+    --grain-opacity: 0.12;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #141311;
+  --surface: #1d1b18;
+  --ink: #ede8df;
+  --muted: #9a9286;
+  --accent: #e07a4f;
+  --accent-soft: #7a3a1f;
+  --rule: #2e2b26;
+  --deco: rgb(237 232 223 / 0.14);
+  --blob-opacity: 0.9;
+  --grain-opacity: 0.12;
+  color-scheme: dark;
+}

@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<section data-scene id="contact" data-title="Contact" aria-labelledby="contact-heading">
+  <div class="mx-auto flex h-full w-full max-w-6xl flex-col justify-center px-4 sm:px-8">
+    <p class="label" data-reveal>Contact</p>
+    <h2 id="contact-heading" class="display mt-6 text-[clamp(2.25rem,min(8vw,11vh),6rem)] text-ink" data-reveal>
+      Let's build<br /><em class="text-accent">something good.</em>
+    </h2>
+    <a
+      href={`mailto:${site.email}`}
+      class="link-underline mt-10 self-start font-display text-[clamp(1.25rem,3vw,2rem)] text-ink"
+      data-reveal
+    >
+      {site.email} <span aria-hidden="true">→</span>
+    </a>
+    <div class="mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-rule pt-6" data-reveal>
+      <ul class="flex gap-6">
+        {site.socials.map((s) => (
+          <li><a href={s.href} class="label link-underline hover:text-ink" target="_blank" rel="noopener">{s.label} ↗</a></li>
+        ))}
+      </ul>
+      <p class="label">© {year} {site.name}</p>
+    </div>
+  </div>
+</section>

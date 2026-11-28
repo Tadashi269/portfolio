@@ -1,0 +1,181 @@
+---
+/*
+  ScrollStage: a fixed background that never scrolls, plus a pinned viewport
+  whose scenes (<section data-scene>) swap as you scroll.
+  Without JS (or with reduced motion) the scenes simply stack as normal sections.
+*/
+---
+
+<div class="stage-bg" aria-hidden="true">
+  <div class="stage-blob" data-stage-blob></div>
+  <div class="stage-ring" data-stage-ring></div>
+  <div class="stage-ghost display" data-stage-ghost>01</div>
+  <div class="stage-rules"></div>
+  <svg class="stage-grain" xmlns="http://www.w3.org/2000/svg">
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain)" />
+  </svg>
+</div>
+
+<div class="scenes-track" data-scenes-track>
+  <div class="scenes-viewport" data-scenes-viewport>
+    <slot />
+  </div>
+</div>
+
+<nav class="scene-index" data-scene-index aria-label="Sections"></nav>
+
+<script>
+  import { initScenes } from '../scripts/scenes';
+  initScenes();
+</script>
+
+<style is:global>
+  .stage-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: var(--bg);
+    transition: background-color 0.4s ease;
+  }
+  .stage-blob {
+    position: absolute;
+    width: min(70vw, 760px);
+    aspect-ratio: 1;
+    right: -12vw;
+    top: -10vh;
+    border-radius: 46% 54% 58% 42% / 48% 42% 58% 52%;
+    background: radial-gradient(circle at 35% 35%, var(--accent-soft), transparent 68%);
+    opacity: var(--blob-opacity);
+    filter: blur(10px);
+    will-change: transform;
+  }
+  .stage-ring {
+    position: absolute;
+    width: min(46vw, 520px);
+    aspect-ratio: 1;
+    left: -10vw;
+    bottom: -14vh;
+    border: 1px solid var(--deco);
+    border-radius: 50%;
+    will-change: transform;
+  }
+  .stage-ghost {
+    position: absolute;
+    right: 4vw;
+    bottom: -4vh;
+    font-size: clamp(10rem, 30vw, 26rem);
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--deco);
+    line-height: 1;
+    user-select: none;
+  }
+  .stage-rules {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px);
+    background-size: calc((min(100vw, 72rem) - 2rem) / 4) 100%;
+    background-position: center;
+    opacity: 0.35;
+    mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+  }
+  .stage-grain {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: multiply;
+  }
+  :root[data-theme="dark"] .stage-grain {
+    mix-blend-mode: screen;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .stage-grain {
+      mix-blend-mode: screen;
+    }
+  }
+
+  /* Default (no JS / reduced motion): normal stacked sections */
+  [data-scene] {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 0 4rem;
+  }
+
+  /* Enhanced: pinned viewport, scenes layered on top of each other */
+  .has-stage .scenes-viewport {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .has-stage [data-scene] {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    padding: 5rem 0 3rem;
+  }
+
+  .scene-index {
+    display: none;
+  }
+  .has-stage .scene-index {
+    position: fixed;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  @media (min-width: 1280px) {
+    .has-stage .scene-index {
+      display: flex;
+    }
+  }
+  .scene-index button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 0.15rem 0;
+  }
+  .scene-index button .t {
+    opacity: 0;
+    transform: translateX(6px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .scene-index button .bar {
+    width: 14px;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.3s;
+  }
+  .scene-index button:hover .t,
+  .scene-index button[aria-current="true"] .t {
+    opacity: 1;
+    transform: none;
+  }
+  .scene-index button[aria-current="true"] {
+    color: var(--ink);
+  }
+  .scene-index button[aria-current="true"] .bar {
+    width: 32px;
+    background: var(--accent);
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+---
+
+<section data-scene id="hero" data-title="Intro" aria-labelledby="hero-heading">
+  <div class="mx-auto w-full max-w-6xl px-4 sm:px-8">
+    <p class="label mb-8 flex flex-wrap items-center gap-x-4 gap-y-2" data-reveal>
+      <span>{site.role}</span>
+      <span class="h-px w-8 bg-rule"></span>
+      <span>{site.location}</span>
+      {site.available && (
+        <span class="inline-flex items-center gap-2 text-ink">
+          <span class="size-1.5 rounded-full bg-accent"></span> Open to work
+        </span>
+      )}
+    </p>
+    <h1 id="hero-heading" class="display text-[clamp(2.5rem,min(8.5vw,11vh),6.5rem)] text-ink">
+      {site.hero.headline.map((line, i) => (
+        <span class="block" data-reveal>
+          {i === site.hero.headline.length - 1 ? <em class="text-accent">{line}</em> : line}
+        </span>
+      ))}
+    </h1>
+    <p class="mt-10 max-w-[44ch] text-lg leading-relaxed text-muted sm:text-xl" data-reveal>
+      {site.hero.intro}
+    </p>
+    <p class="label mt-14 flex items-center gap-3" data-reveal>
+      <span class="inline-block h-8 w-px animate-pulse bg-ink"></span> Scroll
+    </p>
+  </div>
+</section>

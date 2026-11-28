@@ -1,0 +1,34 @@
+---
+import { site } from '../data/site';
+const { heading, skills, timeline } = site.background;
+---
+
+<section data-scene id="background" data-title="Background" aria-labelledby="bg-heading">
+  <div class="mx-auto w-full max-w-6xl px-4 sm:px-8">
+    <p class="label" data-reveal>03 — Background</p>
+    <h2 id="bg-heading" class="display mt-6 text-[clamp(1.85rem,min(5vw,7vh),3.75rem)] text-ink" data-reveal>{heading}</h2>
+
+    <div class="mt-10 grid gap-x-10 gap-y-6 border-t border-rule pt-8 sm:grid-cols-3" data-reveal>
+      {skills.map((s) => (
+        <div>
+          <p class="label mb-3">{s.group}</p>
+          <ul class="flex flex-wrap gap-2">
+            {s.items.map((item) => (
+              <li class="rounded-full border border-rule px-3 py-1 text-sm text-ink">{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <ol class="mt-10 border-t border-rule" data-reveal>
+      {timeline.map((t) => (
+        <li class="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-rule py-4 sm:grid-cols-[10rem_1fr_auto]">
+          <span class="font-mono text-sm text-muted">{t.when}</span>
+          <span class="text-ink">{t.what}</span>
+          <span class="col-start-2 text-sm text-muted sm:col-start-auto">{t.where}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
