@@ -17,8 +17,10 @@
   --poly-a: #1f4bff;      /* blue end */
   --poly-b: #ff3d9a;      /* pink end */
   --poly-base: #06070c;   /* what the shapes fade into */
-  --line-a: #1f4bff;      /* facet outlines (used in light mode) */
-  --line-b: #ff3d9a;
+  --line-a: #4d7cff;      /* facet outlines */
+  --line-b: #ff4fa3;
+  --line-mix: 32%;        /* how far outlines lean toward the line colour (subtle in dark) */
+  --line-width: 1;
   --poly-opacity: 1;
   --blob-opacity: 0.55;
   --grain-opacity: 0.05;
@@ -40,6 +42,8 @@
   --poly-base: #f5f6fb;
   --line-a: #2f55ff;
   --line-b: #e5267f;
+  --line-mix: 100%;
+  --line-width: 1.25;
   --poly-opacity: 1;
   --blob-opacity: 0.6;
   --grain-opacity: 0.06;

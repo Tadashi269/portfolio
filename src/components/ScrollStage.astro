@@ -163,15 +163,11 @@ const polyCss = [...used]
   }
   .stage-poly polygon {
     fill: var(--f);
-    stroke: var(--f); /* dark: seamless facets */
-    stroke-width: 1;
+    /* Outline = facet colour blended toward its line colour; strength per theme */
+    stroke: color-mix(in oklab, var(--l) var(--line-mix), var(--f));
+    stroke-width: var(--line-width);
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
-  }
-  /* Light: crisp coloured outlines on every facet */
-  :root[data-theme="light"] .stage-poly polygon {
-    stroke: var(--l);
-    stroke-width: 1.25;
   }
   /* Keeps the text side calm and readable */
   .stage-fade {
