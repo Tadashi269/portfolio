@@ -27,6 +27,9 @@ const GESTURE_GAP_MS = 140; // a pause this long starts a new gesture
 const TRIGGER_PX = 28; // scroll needed within a gesture before it moves a scene
 const SWIPE_PX = 45; // touch distance needed
 
+/** Smallest a scene may be scaled to fit the screen before falling back to plain scrolling */
+const MIN_FIT = 0.72;
+
 function debounce(fn: () => void, ms: number) {
   let t: ReturnType<typeof setTimeout>;
   return () => {
@@ -61,18 +64,41 @@ export function initScenes() {
   const root = document.documentElement;
   root.classList.add('has-stage');
 
-  // Safety net: if a scene can't fit the viewport, use normal scrolling instead.
-  const fits = () =>
+  // Fit every scene into the screen. Content that is a little too tall (short
+  // phones with browser toolbars) is scaled down slightly; only if a scene would
+  // need to shrink below MIN_FIT do we fall back to normal scrolling.
+  const fitAll = () =>
     scenes.every((s) => {
       const inner = s.firstElementChild as HTMLElement | null;
-      return !inner || inner.offsetHeight <= innerHeight - 110;
+      if (!inner) return true;
+      const cs = getComputedStyle(s);
+      const avail = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const scale = Math.min(1, avail / inner.offsetHeight); // offsetHeight ignores transforms
+      inner.style.transformOrigin = 'left center';
+      inner.style.transform = scale < 1 ? `scale(${scale.toFixed(3)})` : '';
+      return scale >= MIN_FIT;
     });
-  if (!fits()) {
+
+  // Only a width change (rotation, desktop window resize) can justify switching
+  // modes. Height-only changes, like a phone's address bar showing/hiding while
+  // scrolling, must never reload the page.
+  let lastWidth = innerWidth;
+  const widthChanged = () => {
+    const changed = Math.abs(innerWidth - lastWidth) > 40;
+    if (changed) lastWidth = innerWidth;
+    return changed;
+  };
+
+  if (!fitAll()) {
     root.classList.remove('has-stage');
-    addEventListener('resize', debounce(() => location.reload(), 400), { once: true });
+    scenes.forEach((s) => ((s.firstElementChild as HTMLElement | null)?.style.removeProperty('transform')));
+    addEventListener('resize', debounce(() => { if (widthChanged()) location.reload(); }, 400));
     return;
   }
-  addEventListener('resize', debounce(() => { if (!fits()) location.reload(); }, 400));
+  addEventListener('resize', debounce(() => {
+    const ok = fitAll();
+    if (!ok && widthChanged()) location.reload();
+  }, 250));
 
   const reveals = scenes.map((s) => gsap.utils.toArray<HTMLElement>(s.querySelectorAll('[data-reveal]')));
   const blob = document.querySelector('[data-stage-blob]');

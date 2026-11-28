@@ -233,6 +233,11 @@ const polyCss = [...used]
     min-height: 0;
     padding: 5rem 0 3rem;
   }
+  @media (max-width: 767px) {
+    .has-stage [data-scene] {
+      padding: 4.25rem 0 3rem; /* header above, counter below */
+    }
+  }
 
   .scene-index,
   .scene-counter {

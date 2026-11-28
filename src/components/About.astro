@@ -3,7 +3,7 @@ import { site } from '../data/site';
 ---
 
 <section data-scene id="about" data-title="About" aria-labelledby="about-heading">
-  <div class="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-8 md:grid-cols-12">
+  <div class="mx-auto grid w-full max-w-6xl gap-4 px-4 sm:gap-10 sm:px-8 md:grid-cols-12">
     <div class="md:col-span-4">
       <p class="label" data-reveal>02 — About</p>
     </div>
@@ -12,7 +12,7 @@ import { site } from '../data/site';
         {site.about.heading}
       </h2>
       {site.about.paragraphs.map((p) => (
-        <p class="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted first-of-type:mt-10 first-of-type:text-ink" data-reveal>
+        <p class="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-muted first-of-type:mt-6 first-of-type:text-ink sm:mt-6 sm:text-lg sm:first-of-type:mt-10" data-reveal>
           {p}
         </p>
       ))}
