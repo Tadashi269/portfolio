@@ -1,47 +1,45 @@
 /*
-  Design tokens — Editorial Minimal.
-  To switch the whole look, change the values here (both light and dark blocks).
+  Design tokens — black / blue / pink.
+  Dark is the default look; the header toggle switches to the light variant.
+  To restyle the whole site, change the values here.
 */
 :root {
-  --bg: #f5f1ea;
-  --surface: #ede7dc;
-  --ink: #1c1a17;
-  --muted: #6b645a;
-  --accent: #b4532a;
-  --accent-soft: #e8c3ad;
-  --rule: #d9d1c3;
-  --deco: rgb(28 26 23 / 0.16);
-  --blob-opacity: 0.8;
+  --bg: #06070c;
+  --surface: #0e1018;
+  --ink: #eceef6;
+  --muted: #8a8fa8;
+  --accent: #ff4fa3;      /* pink */
+  --accent-2: #4d7cff;    /* blue */
+  --accent-soft: rgb(255 79 163 / 0.35);
+  --rule: #1c1f2c;
+  --deco: rgb(236 238 246 / 0.12);
+  /* Geometric background */
+  --poly-a: #1f4bff;      /* blue end */
+  --poly-b: #ff3d9a;      /* pink end */
+  --poly-base: #06070c;   /* what the shapes fade into */
+  --poly-opacity: 1;
+  --blob-opacity: 0.55;
   --grain-opacity: 0.08;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #141311;
-    --surface: #1d1b18;
-    --ink: #ede8df;
-    --muted: #9a9286;
-    --accent: #e07a4f;
-    --accent-soft: #7a3a1f;
-    --rule: #2e2b26;
-    --deco: rgb(237 232 223 / 0.14);
-    --blob-opacity: 0.9;
-    --grain-opacity: 0.12;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #141311;
-  --surface: #1d1b18;
-  --ink: #ede8df;
-  --muted: #9a9286;
-  --accent: #e07a4f;
-  --accent-soft: #7a3a1f;
-  --rule: #2e2b26;
-  --deco: rgb(237 232 223 / 0.14);
-  --blob-opacity: 0.9;
-  --grain-opacity: 0.12;
+  --grain-blend: screen;
   color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f5f6fb;
+  --surface: #eceef6;
+  --ink: #0a0b12;
+  --muted: #5b6078;
+  --accent: #d61f78;
+  --accent-2: #2346d8;
+  --accent-soft: rgb(255 140 196 / 0.55);
+  --rule: #d9dce8;
+  --deco: rgb(10 11 18 / 0.14);
+  --poly-a: #8aa4ff;
+  --poly-b: #ff8cc4;
+  --poly-base: #f5f6fb;
+  --poly-opacity: 0.9;
+  --blob-opacity: 0.6;
+  --grain-opacity: 0.06;
+  --grain-blend: multiply;
+  color-scheme: light;
 }

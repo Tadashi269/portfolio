@@ -22,7 +22,7 @@ export const site = {
     heading: 'A little about me',
     paragraphs: [
       'I’m a Computer & Communication Engineering student at Manipal University Jaipur who likes the parts of software most people never see: ingestion pipelines, access control, integrity proofs and real-time state that has to stay correct.',
-      'At the ACM chapter I helped run 10+ hackathons and workshops for 200+ participants and grew membership by 40% year over year. I work best on hands-on teams, building with others and mentoring along the way.',
+      'Most of my work sits between the backend and the cloud: designing APIs and microservices, pushing live updates over WebSockets, and containerising services so they run the same on my laptop as they do on AWS. I care about systems that are secure by design, observable in production, and simple enough for the next person to pick up.',
     ],
   },
 

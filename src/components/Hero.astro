@@ -17,7 +17,7 @@ import { site } from '../data/site';
     <h1 id="hero-heading" class="display text-[clamp(2.5rem,min(8.5vw,11vh),6.5rem)] text-ink">
       {site.hero.headline.map((line, i) => (
         <span class="block" data-reveal>
-          {i === site.hero.headline.length - 1 ? <em class="text-accent">{line}</em> : line}
+          {i === site.hero.headline.length - 1 ? <em class="text-gradient">{line}</em> : line}
         </span>
       ))}
     </h1>

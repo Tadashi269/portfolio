@@ -13,9 +13,8 @@
 <script>
   const btn = document.getElementById('theme-toggle');
   const root = document.documentElement;
-  const isDark = () =>
-    root.dataset.theme === 'dark' ||
-    (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+  // Dark is the default look; light only when chosen
+  const isDark = () => root.dataset.theme !== 'light';
 
   btn?.addEventListener('click', () => {
     const next = isDark() ? 'light' : 'dark';

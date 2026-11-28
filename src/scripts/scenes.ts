@@ -52,6 +52,8 @@ export function initScenes() {
   const reveals = scenes.map((s) => gsap.utils.toArray<HTMLElement>(s.querySelectorAll('[data-reveal]')));
   const blob = document.querySelector('[data-stage-blob]');
   const ring = document.querySelector('[data-stage-ring]');
+  const poly = document.querySelector('[data-stage-poly]');
+  const polyAt = (i: number) => ({ scale: 1 + i * 0.025, xPercent: -i * 1.2, yPercent: (i % 2 ? 1 : -1) * 0.8, rotate: i * 0.6 });
   const ghost = document.querySelector<HTMLElement>('[data-stage-ghost]');
 
   const blobPath = [
@@ -77,6 +79,7 @@ export function initScenes() {
   scenes.forEach((s, i) => gsap.set(s, { autoAlpha: i === current ? 1 : 0 }));
   gsap.set(blob, blobPath[current % blobPath.length]);
   gsap.set(ring, { rotate: current * 60, xPercent: current * 8 });
+  gsap.set(poly, polyAt(current));
 
   // Opening animation
   gsap.from(reveals[current], {
@@ -168,6 +171,7 @@ export function initScenes() {
 
     // Background drifts the whole time (runs alongside, doesn't block input)
     gsap.to(blob, { ...blobPath[next % blobPath.length], duration: BG_DURATION, ease: 'power2.inOut', overwrite: true });
+    gsap.to(poly, { ...polyAt(next), duration: BG_DURATION + 0.4, ease: 'power2.inOut', overwrite: true });
     gsap.to(ring, { rotate: next * 60, xPercent: next * 8, duration: BG_DURATION, ease: 'power2.inOut', overwrite: true });
     if (ghost) {
       gsap.to(ghost, {
@@ -214,6 +218,12 @@ export function initScenes() {
     if (k === 'home') goTo(0, true);
     else if (k === 'end') goTo(scenes.length - 1, true);
     else step(k);
+  });
+
+  // Same-page hash changes (typed URL, back/forward)
+  addEventListener('hashchange', () => {
+    const i = scenes.findIndex((s) => `#${s.id}` === location.hash);
+    goTo(i < 0 ? 0 : i, true);
   });
 
   // Header links like /#about

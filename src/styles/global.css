@@ -10,6 +10,7 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
   --color-rule: var(--rule);
   --font-display: "Fraunces Variable", Georgia, serif;
   --font-sans: "Inter Variable", system-ui, sans-serif;
@@ -58,6 +59,16 @@
     font-weight: 380;
     letter-spacing: -0.025em;
     line-height: 0.98;
+  }
+  /* Blue → pink gradient text for accent words */
+  .text-gradient {
+    background: linear-gradient(100deg, var(--accent-2) 0%, var(--accent) 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 0.06em; /* keep italic overhang from being clipped */
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);
