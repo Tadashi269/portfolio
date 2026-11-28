@@ -71,12 +71,3 @@
     background-size: 100% 1px;
   }
 }
-
-/* Lenis recommended styles */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}

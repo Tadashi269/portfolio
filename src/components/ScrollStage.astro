@@ -1,7 +1,7 @@
 ---
 /*
-  ScrollStage: a fixed background that never scrolls, plus a pinned viewport
-  whose scenes (<section data-scene>) swap as you scroll.
+  ScrollStage: a fixed background that never moves, plus a full-screen viewport
+  whose scenes (<section data-scene>) step one at a time per scroll gesture.
   Without JS (or with reduced motion) the scenes simply stack as normal sections.
 */
 ---
@@ -27,6 +27,7 @@
 </div>
 
 <nav class="scene-index" data-scene-index aria-label="Sections"></nav>
+<p class="scene-counter label" data-scene-counter aria-hidden="true"></p>
 
 <script>
   import { initScenes } from '../scripts/scenes';
@@ -109,10 +110,15 @@
   }
 
   /* Enhanced: pinned viewport, scenes layered on top of each other */
+  html.has-stage,
+  html.has-stage body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
   .has-stage .scenes-viewport {
-    position: sticky;
-    top: 0;
-    height: 100svh;
+    position: fixed;
+    inset: 0;
     overflow: hidden;
   }
   .has-stage [data-scene] {
@@ -122,8 +128,23 @@
     padding: 5rem 0 3rem;
   }
 
-  .scene-index {
+  .scene-index,
+  .scene-counter {
     display: none;
+  }
+  /* Small "02 / 04" counter on narrower screens where the side index is hidden */
+  .has-stage .scene-counter {
+    display: block;
+    position: fixed;
+    left: 50%;
+    bottom: 1.25rem;
+    transform: translateX(-50%);
+    z-index: 30;
+  }
+  @media (min-width: 1280px) {
+    .has-stage .scene-counter {
+      display: none;
+    }
   }
   .has-stage .scene-index {
     position: fixed;

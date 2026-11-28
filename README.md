@@ -1,8 +1,9 @@
 # Portfolio
 
-Personal portfolio built with **Astro 5 + Tailwind 4**, with scroll-driven scenes
-(GSAP ScrollTrigger + Lenis): the background stays fixed while the content on it
-changes as you scroll.
+Personal portfolio built with **Astro 5 + Tailwind 4**, with stepped scenes
+(GSAP + Observer): the background stays fixed, and each scroll gesture, swipe or
+arrow key moves exactly one scene with a smooth transition. Fast or inertial
+scrolling can't skip scenes.
 
 ## Run it
 
@@ -19,7 +20,7 @@ npm run build      # type-check + static build into dist/
 | Name, headline, bio, skills, timeline, socials | `src/data/site.ts` |
 | Colors (light + dark) | `src/styles/tokens.css` |
 | Fonts / base styles | `src/styles/global.css` |
-| Scene animation timing | `src/scripts/scenes.ts` |
+| Scene transition timing / feel (`OUT_DURATION`, `IN_DURATION`, `QUIET_MS`) | `src/scripts/scenes.ts` |
 | Fixed background (blob, ring, numeral, grain) | `src/components/ScrollStage.astro` |
 
 ## Add a project
@@ -35,7 +36,7 @@ at least one project is published) and gets its own page at `/projects/my-projec
 
 Create a component whose root is `<section data-scene id="..." data-title="...">`,
 mark the elements that should animate with `data-reveal`, and place it inside
-`<ScrollStage>` in `src/pages/index.astro`. The timeline and side index build themselves.
+`<ScrollStage>` in `src/pages/index.astro`. Transitions, the side index and the counter build themselves.
 
 If a scene is too tall for the screen, or the visitor prefers reduced motion,
 the page falls back to normal stacked scrolling.
