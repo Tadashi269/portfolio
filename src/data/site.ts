@@ -1,44 +1,47 @@
 // Everything personal lives here. Edit this file to make the site yours.
 
 export const site = {
-  name: 'Your Name',
-  initials: 'YN',
+  name: 'Bhaskar Singh',
+  initials: 'BS',
   role: 'Software Engineer',
-  location: 'Your City',
+  location: 'Jaipur, India',
   available: true, // shows "Open to work" in the hero
-  email: 'you@example.com',
-  title: 'Your Name — Software Engineer',
-  description: 'Portfolio of Your Name, a software engineer building thoughtful systems for the web.',
+  email: 'bhaskarsingh298@gmail.com',
+  title: 'Bhaskar Singh — Software Engineer',
+  description:
+    'Portfolio of Bhaskar Singh, a Computer & Communication Engineering student at Manipal University Jaipur building secure, real-time backend and full-stack systems.',
 
   hero: {
     // Each string is one line of the big headline
-    headline: ['Software engineer', 'building thoughtful', 'systems for the web.'],
-    intro: 'I design and ship tools across machine learning, networked systems and the web — from first sketch to production.',
+    headline: ['Building secure,', 'real-time systems', 'for the cloud.'],
+    intro:
+      'B.Tech student in Computer & Communication Engineering at Manipal University Jaipur. I build backend and full-stack systems, from tamper-evident forensic logging to live healthcare coordination.',
   },
 
   about: {
     heading: 'A little about me',
     paragraphs: [
-      'Write two or three sentences about who you are, what you care about, and the kind of problems you like to work on.',
-      'Add a second paragraph about how you work — what you learned along the way, what you are exploring now.',
+      'I’m a Computer & Communication Engineering student at Manipal University Jaipur who likes the parts of software most people never see: ingestion pipelines, access control, integrity proofs and real-time state that has to stay correct.',
+      'At the ACM chapter I helped run 10+ hackathons and workshops for 200+ participants and grew membership by 40% year over year. I work best on hands-on teams, building with others and mentoring along the way.',
     ],
   },
 
   background: {
     heading: 'What I work with',
     skills: [
-      { group: 'Languages', items: ['Python', 'TypeScript', 'C', 'SQL'] },
-      { group: 'Frameworks', items: ['React', 'Astro', 'FastAPI', 'PyTorch'] },
-      { group: 'Tools', items: ['Git', 'Docker', 'Linux', 'Cooja / Contiki'] },
+      { group: 'Languages', items: ['Java', 'Python', 'C/C++', 'JavaScript', 'Dart', 'SQL'] },
+      { group: 'Frameworks', items: ['FastAPI', 'Spring Boot', 'Node.js', 'React', 'Flutter', 'Socket.io'] },
+      { group: 'Databases', items: ['PostgreSQL', 'MongoDB', 'Firebase'] },
+      { group: 'Tools', items: ['Docker', 'AWS', 'Git', 'Linux'] },
     ],
     timeline: [
-      { when: '2026 —', what: 'Current role or study', where: 'Organisation' },
-      { when: '2024 — 2026', what: 'Previous role or degree', where: 'Organisation' },
+      { when: '2023 —', what: 'B.Tech, Computer & Communication Engineering', where: 'Manipal University Jaipur' },
+      { when: '2023 — 2025', what: 'Core Team Member, ACM', where: 'Manipal University Jaipur' },
     ],
   },
 
   socials: [
-    { label: 'GitHub', href: 'https://github.com/your-handle' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/your-handle' },
+    { label: 'GitHub', href: 'https://github.com/Tadashi269' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tadashi269' },
   ],
 };

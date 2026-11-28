@@ -15,7 +15,7 @@ const { title, summary, stack, date, liveUrl } = project.data;
       <span class="font-display text-2xl text-ink transition-colors group-hover:text-accent sm:text-3xl">{title}</span>
       <span class="mt-1 block text-sm text-muted">{summary}</span>
     </span>
-    <span class="label hidden sm:block">{stack.join(' · ')}</span>
+    <span class="label hidden sm:block">{stack.slice(0, 4).join(' · ')}</span>
     <span class="flex items-center gap-3 font-mono text-sm text-muted">
       {liveUrl && <span class="size-1.5 rounded-full bg-accent" title="Live"></span>}
       {date.getFullYear()}

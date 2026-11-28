@@ -25,7 +25,7 @@ npm run build      # type-check + static build into dist/
 
 ## Add a project
 
-1. Copy `src/content/projects/example-project.md` to `src/content/projects/my-project.md`.
+1. Copy `PROJECT_TEMPLATE.md` to `src/content/projects/my-project.md`.
 2. Fill in the frontmatter (`title`, `summary`, `date`, `stack`, `liveUrl`, `repoUrl`, optional `cover` image) and set `draft: false`.
 3. Write the case study below the frontmatter in Markdown.
 
