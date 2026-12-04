@@ -1,5 +1,7 @@
 # Portfolio
 
+**Live site:** https://tadashi269.vercel.app
+
 Personal portfolio built with **Astro 5 + Tailwind 4**, styled as a broadsheet
 newspaper: parchment paper, ink-black type, one ember-orange accent, huge Bodoni
 display headlines and full-width ink banners. It is one long page; the paper,
