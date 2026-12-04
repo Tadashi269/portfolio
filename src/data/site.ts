@@ -50,7 +50,6 @@ export const site = {
     ],
     timeline: [
       { when: '2023 —', what: 'B.Tech, Computer & Communication Engineering', where: 'Manipal University Jaipur' },
-      { when: '2023 — 2025', what: 'Core Team Member, ACM', where: 'Manipal University Jaipur' },
     ],
   },
 
