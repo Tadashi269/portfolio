@@ -1,0 +1,107 @@
+---
+/*
+  Stamp seal: a perforated postage stamp with an orange sunburst and initials.
+  Perforations are a mask of small circles along every edge (built here at build time).
+*/
+import { site } from '../data/site';
+
+const W = 200, H = 240, R = 5, STEP = 16;
+const holes: [number, number][] = [];
+for (let x = STEP / 2; x < W; x += STEP) holes.push([x, 0], [x, H]);
+for (let y = STEP / 2; y < H; y += STEP) holes.push([0, y], [W, y]);
+
+// Sunburst: alternating wedges around the centre of the inner panel
+const cx = W / 2, cy = 104, RAYS = 28, LEN = 220;
+const rays = Array.from({ length: RAYS }, (_, i) => {
+  if (i % 2) return null;
+  const a0 = (i / RAYS) * Math.PI * 2, a1 = ((i + 1) / RAYS) * Math.PI * 2;
+  const p = (a: number) => `${(cx + Math.cos(a) * LEN).toFixed(1)},${(cy + Math.sin(a) * LEN).toFixed(1)}`;
+  return `${cx},${cy} ${p(a0)} ${p(a1)}`;
+}).filter(Boolean) as string[];
+---
+
+<figure class="stamp" aria-label={`Stamp: ${site.name}`}>
+  <svg viewBox={`0 0 ${W} ${H}`} class="stamp-svg" role="img" aria-hidden="true">
+    <defs>
+      <mask id="stamp-perf">
+        <rect width={W} height={H} fill="white" />
+        {holes.map(([x, y]) => <circle cx={x} cy={y} r={R} fill="black" />)}
+      </mask>
+      <clipPath id="stamp-panel">
+        <rect x="16" y="16" width={W - 32} height="176" />
+      </clipPath>
+    </defs>
+    <g mask="url(#stamp-perf)">
+      <rect width={W} height={H} class="stamp-paper" />
+      <g clip-path="url(#stamp-panel)">
+        <rect x="16" y="16" width={W - 32} height="176" class="stamp-panel" />
+        {rays.map((r) => <polygon points={r} class="stamp-ray" />)}
+        <circle cx={cx} cy={cy} r="44" class="stamp-sun" />
+      </g>
+      <rect x="16" y="16" width={W - 32} height="176" class="stamp-frame" />
+      <text x={cx} y={cy + 15} text-anchor="middle" class="stamp-initials">{site.initials}</text>
+      <text x={cx} y="216" text-anchor="middle" class="stamp-caption">Nº 269 · {new Date().getFullYear()}</text>
+    </g>
+  </svg>
+  <dl class="stamp-rows">
+    {site.stamp.map((r) => (
+      <div>
+        <dt>{r.k}</dt>
+        <dd>{r.v}</dd>
+      </div>
+    ))}
+  </dl>
+</figure>
+
+<style>
+  .stamp {
+    width: 100%;
+    max-width: 15rem;
+  }
+  .stamp-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(-4px 4px 3px rgb(29 29 27 / 0.2));
+    transform: rotate(-3deg);
+  }
+  .stamp-paper { fill: var(--surface); }
+  .stamp-panel { fill: var(--bg); }
+  .stamp-ray { fill: var(--accent); opacity: 0.9; }
+  .stamp-sun { fill: var(--accent); }
+  .stamp-frame { fill: none; stroke: var(--ink); stroke-width: 1; }
+  .stamp-initials {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 46px;
+    letter-spacing: -0.05em;
+    fill: var(--on-accent);
+  }
+  .stamp-caption {
+    font-family: var(--font-serif);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    fill: var(--ink);
+  }
+  .stamp-rows {
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  .stamp-rows div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--rule);
+    padding: 0.35rem 0 0.3rem;
+    font-size: 0.85rem;
+  }
+  .stamp-rows dt {
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--muted);
+    padding-top: 0.1rem;
+  }
+  .stamp-rows dd { color: var(--ink); font-weight: 400; }
+</style>

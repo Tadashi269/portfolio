@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import Paper from '../components/Paper.astro';
 import { site } from '../data/site';
 
 interface Props {
@@ -26,6 +27,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#e2dedb" />
     <!-- Apply saved theme before paint to avoid a flash -->
     <script is:inline>
       try {
@@ -38,6 +40,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:text-bg focus:px-3 focus:py-2">
       Skip to content
     </a>
+    <Paper />
     <Header />
     <main id="main">
       <slot />

@@ -13,35 +13,76 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 const { title, summary, date, stack, tags, liveUrl, repoUrl, cover } = project.data;
+const isNew = Date.now() - date.valueOf() < 365 * 24 * 3600 * 1000;
+const fit = Math.min(22, Math.max(7, 150 / title.length)); // banner size in vw by title length
 ---
 
 <BaseLayout title={`${title} — ${site.name}`} description={summary}>
-  <article class="mx-auto max-w-6xl px-4 pt-32 pb-20 sm:px-8">
-    <p class="label">{date.getFullYear()} · {tags.join(' · ')}</p>
-    <h1 class="display mt-6 text-[clamp(2.5rem,7vw,5.5rem)]">{title}</h1>
-    <p class="mt-6 max-w-[52ch] text-xl leading-relaxed text-muted">{summary}</p>
-    <div class="mt-8 flex flex-wrap gap-6">
-      {liveUrl && <a href={liveUrl} class="label link-underline text-ink" target="_blank" rel="noopener">Live site ↗</a>}
-      {repoUrl && <a href={repoUrl} class="label link-underline text-ink" target="_blank" rel="noopener">Source ↗</a>}
+  <div class="banner overflow-hidden">
+    <div class="mx-auto max-w-[90rem] px-4 text-center sm:px-8">
+      <div class="flex justify-between gap-4 border-b border-current/30 py-2 text-[0.72rem] uppercase tracking-[0.1em]">
+        <a href="/#work" class="hover:text-accent">← All work</a>
+        <span>{tags.join(' · ')}</span>
+      </div>
+      <h1 class="display inline-block whitespace-nowrap py-[0.1em] leading-[0.75]" data-fit="320" style={`font-size: min(${fit}vw, ${fit * 14.4}px)`}>
+        {title}
+      </h1>
     </div>
-    <ul class="mt-10 flex flex-wrap gap-2 border-t border-rule pt-6">
-      {stack.map((s) => <li class="rounded-full border border-rule px-3 py-1 text-sm">{s}</li>)}
-    </ul>
-    {cover && <Image src={cover} alt="" class="mt-12 w-full rounded-sm border border-rule" />}
-    <div class="prose-content mt-14 max-w-[68ch]">
-      <Content />
+  </div>
+
+  <article class="mx-auto max-w-[90rem] px-4 pb-20 sm:px-8">
+    <div class="label flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-rule py-3">
+      <span class="text-ink">{date.getFullYear()}</span>
+      <span>{stack.join(' · ')}</span>
+      {isNew && <span class="tag tag-new">New</span>}
+    </div>
+
+    <div class="grid gap-10 pt-10 lg:grid-cols-[1fr_18rem] lg:gap-16">
+      <div>
+        <p class="mid max-w-[34ch] text-[clamp(1.6rem,3vw,2.4rem)] leading-tight text-ink">{summary}</p>
+        {cover && <Image src={cover} alt="" class="mt-10 w-full" />}
+        <div class="prose-content mt-10 max-w-[68ch]">
+          <Content />
+        </div>
+      </div>
+      <aside class="lg:border-l lg:border-rule lg:pl-8">
+        <div class="card p-6">
+          <p class="label text-ink">Details</p>
+          <dl class="mt-3 text-sm">
+            <div class="flex justify-between border-b border-rule py-2"><dt class="text-muted">Year</dt><dd>{date.getFullYear()}</dd></div>
+            <div class="flex justify-between gap-4 border-b border-rule py-2"><dt class="text-muted">Stack</dt><dd class="text-right">{stack.join(', ')}</dd></div>
+          </dl>
+          {(liveUrl || repoUrl) && (
+            <div class="mt-5 flex flex-wrap gap-2">
+              {liveUrl && <a href={liveUrl} class="btn" target="_blank" rel="noopener">Live site ↗</a>}
+              {repoUrl && <a href={repoUrl} class="btn" target="_blank" rel="noopener">Source ↗</a>}
+            </div>
+          )}
+        </div>
+      </aside>
     </div>
   </article>
   <Footer />
 </BaseLayout>
 
 <style is:global>
-  .prose-content h2 { font-family: var(--font-display); font-size: 1.9rem; margin: 2.5rem 0 1rem; letter-spacing: -0.02em; }
-  .prose-content h3 { font-weight: 600; margin: 2rem 0 0.75rem; }
-  .prose-content p, .prose-content li { line-height: 1.75; color: var(--ink); margin-bottom: 1rem; }
+  .prose-content > p:first-of-type::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 5.2em;
+    line-height: 0.78;
+    margin: 0.06em 0.08em 0 -0.02em;
+    color: var(--accent);
+  }
+  .prose-content h2 { font-family: var(--font-mid); font-weight: 500; font-size: 1.9rem; margin: 2.5rem 0 1rem; letter-spacing: -0.01em; border-top: 1px solid var(--rule); padding-top: 1rem; }
+  .prose-content h3 { font-family: var(--font-mid); font-weight: 500; font-size: 1.35rem; margin: 2rem 0 0.75rem; }
+  .prose-content p, .prose-content li { font-size: 1.125rem; line-height: 1.75; margin-bottom: 1rem; }
+  .prose-content strong { font-weight: 600; }
   .prose-content ul { list-style: disc; padding-left: 1.25rem; }
-  .prose-content a { color: var(--accent); text-decoration: underline; }
-  .prose-content code { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface); padding: 0.1em 0.35em; border-radius: 3px; }
-  .prose-content pre { background: var(--surface); padding: 1rem; border-radius: 4px; overflow-x: auto; margin-bottom: 1.25rem; }
-  .prose-content img { border: 1px solid var(--rule); margin: 1.5rem 0; }
+  .prose-content ol { list-style: decimal; padding-left: 1.25rem; }
+  .prose-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.18em; }
+  .prose-content code { font-size: 0.92em; background: var(--surface); padding: 0.05em 0.3em; border-radius: 2.88px; }
+  .prose-content pre { background: var(--surface); padding: 1rem; border-radius: 2.88px; overflow-x: auto; margin-bottom: 1.25rem; }
+  .prose-content img { margin: 1.5rem 0; }
 </style>

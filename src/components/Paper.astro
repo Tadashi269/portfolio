@@ -1,0 +1,83 @@
+---
+/*
+  Paper: the fixed page behind everything — parchment, grain and faint newspaper
+  column rules — plus a small ink section indicator in the corner.
+*/
+---
+
+<div class="paper" aria-hidden="true">
+  <div class="paper-rules">
+    {Array.from({ length: 6 }, () => <span></span>)}
+  </div>
+  <div class="paper-grain" data-paper-grain></div>
+</div>
+<p class="section-indicator label" data-section-indicator aria-hidden="true"></p>
+
+<script>
+  import { paintGrain, trackSections, initReveals, fitText } from '../scripts/paper';
+  paintGrain();
+  fitText();
+  trackSections();
+  initReveals();
+</script>
+
+<style is:global>
+  .paper {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--bg);
+    transition: background-color 0.3s ease;
+  }
+  .paper-rules {
+    position: absolute;
+    inset: 0;
+    margin: 0 auto;
+    max-width: 90rem;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .paper-rules span {
+    border-left: 1px solid var(--rule-faint);
+  }
+  .paper-rules span:last-child {
+    border-right: 1px solid var(--rule-faint);
+  }
+  @media (min-width: 640px) {
+    .paper-rules { padding: 0 2rem; }
+  }
+  @media (max-width: 767px) {
+    .paper-rules { grid-template-columns: repeat(3, 1fr); }
+    .paper-rules span:nth-child(n + 4) { display: none; }
+    .paper-rules span:nth-child(3) { border-right: 1px solid var(--rule-faint); }
+  }
+  .paper-grain {
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat;
+    background-size: 160px 160px;
+    opacity: var(--grain-opacity);
+    filter: invert(var(--grain-invert));
+  }
+  .section-indicator {
+    position: fixed;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 30;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 2.88px;
+    padding: 0.2rem 0.5rem 0.15rem;
+    font-size: 0.7rem;
+  }
+  .section-indicator:empty { display: none; }
+  @media (max-width: 639px) {
+    .section-indicator { display: none; }
+  }
+  @media (min-width: 640px) {
+    .section-indicator { left: 2rem; bottom: 1.25rem; }
+  }
+</style>

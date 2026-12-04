@@ -1,9 +1,10 @@
 ---
 import { site } from '../data/site';
 ---
-<footer class="mx-auto max-w-6xl border-t border-rule px-4 py-8 sm:px-8">
-  <div class="flex flex-wrap justify-between gap-4">
-    <a href="/" class="label link-underline hover:text-ink">← Back home</a>
-    <p class="label">© {new Date().getFullYear()} {site.name}</p>
+<footer class="rule-top">
+  <div class="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-5 sm:px-8 sm:pl-56">
+    <p class="label">© {new Date().getFullYear()} {site.name} · {site.locationShort}</p>
+    <p class="label">Set in Bodoni Moda, Source Serif &amp; Playfair · Built with Astro</p>
+    <a href="#top" class="label link hover:text-accent">Back to top ↑</a>
   </div>
 </footer>

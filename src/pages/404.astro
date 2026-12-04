@@ -1,10 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Banner from '../components/Banner.astro';
+import Footer from '../components/Footer.astro';
 ---
 <BaseLayout title="Not found">
-  <section class="mx-auto flex min-h-svh max-w-6xl flex-col justify-center px-4 sm:px-8">
-    <p class="label">404</p>
-    <h1 class="display mt-6 text-[clamp(2.5rem,8vw,6rem)]">This page<br /><em class="text-accent">wandered off.</em></h1>
-    <a href="/" class="label link-underline mt-10 self-start text-ink">← Back home</a>
+  <Banner text="Stop press" kicker="Error 404" meta="Page not found" size={14} max={220} />
+  <section class="mx-auto max-w-[90rem] px-4 py-16 sm:px-8 sm:py-24">
+    <p class="gothic text-5xl text-ink sm:text-6xl">Correction</p>
+    <p class="mt-6 max-w-[48ch] text-xl leading-relaxed">
+      The page you asked for was never printed, or has since been pulled from circulation.
+    </p>
+    <a href="/" class="btn mt-10">← Back to the front page</a>
   </section>
+  <Footer />
 </BaseLayout>

@@ -5,12 +5,26 @@ export const site = {
   initials: 'BS',
   role: 'Software Engineer',
   location: 'Jaipur, India',
+  locationShort: 'Jaipur, IN',
   available: true, // shows "Open to work" in the hero
   email: 'bhaskarsingh298@gmail.com',
   title: 'Bhaskar Singh — Software Engineer',
   description:
     'Portfolio of Bhaskar Singh, a Computer & Communication Engineering student at Manipal University Jaipur building secure, real-time backend and full-stack systems.',
 
+  /** Masthead details for the top strip */
+  edition: {
+    volume: 'Vol. I',
+    established: 'Est. 2023',
+    tagline: 'Backend, cloud & real-time systems',
+  },
+  /** Rows on the stamp seal */
+  stamp: [
+    { k: 'Name', v: 'Bhaskar Singh' },
+    { k: 'Based', v: 'Jaipur, IN' },
+    { k: 'Field', v: 'Backend & Cloud' },
+    { k: 'Status', v: 'Open to work' },
+  ],
   hero: {
     // Each string is one line of the big headline
     headline: ['Building secure,', 'real-time systems', 'for the cloud.'],

@@ -1,12 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ScrollStage from '../components/ScrollStage.astro';
 import Hero from '../components/Hero.astro';
+import Banner from '../components/Banner.astro';
 import About from '../components/About.astro';
 import Background from '../components/Background.astro';
 import Projects from '../components/Projects.astro';
 import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
 
 const projects = (await getCollection('projects', (p) => !p.data.draft)).sort(
   (a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.date.valueOf() - a.data.date.valueOf(),
@@ -14,11 +16,11 @@ const projects = (await getCollection('projects', (p) => !p.data.draft)).sort(
 ---
 
 <BaseLayout>
-  <ScrollStage>
-    <Hero />
-    <About />
-    <Background />
-    {projects.length > 0 && <Projects projects={projects} />}
-    <Contact />
-  </ScrollStage>
+  <Hero />
+  <Banner text={site.name} kicker={site.role} meta={site.location} size={13.4} />
+  <About />
+  {projects.length > 0 && <Projects projects={projects} />}
+  <Background />
+  <Contact />
+  <Footer />
 </BaseLayout>

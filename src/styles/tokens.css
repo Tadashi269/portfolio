@@ -1,51 +1,38 @@
 /*
-  Design tokens — black / blue / pink.
-  Dark is the default look; the header toggle switches to the light variant.
+  Design tokens — broadsheet: parchment paper, ink, one ember-orange accent.
+  Light (paper) is the default; the header toggle switches to inverted ink.
   To restyle the whole site, change the values here.
 */
 :root {
-  --bg: #06070c;
-  --surface: #0e1018;
-  --ink: #eceef6;
-  --muted: #8a8fa8;
-  --accent: #ff4fa3;      /* pink */
-  --accent-2: #4d7cff;    /* blue */
-  --accent-soft: rgb(255 79 163 / 0.35);
-  --rule: #1c1f2c;
-  --deco: rgb(236 238 246 / 0.12);
-  /* Geometric background */
-  --poly-a: #1f4bff;      /* blue end */
-  --poly-b: #ff3d9a;      /* pink end */
-  --poly-base: #06070c;   /* what the shapes fade into */
-  --line-a: #4d7cff;      /* facet outlines */
-  --line-b: #ff4fa3;
-  --line-mix: 32%;        /* how far outlines lean toward the line colour (subtle in dark) */
-  --line-width: 1;
-  --poly-opacity: 1;
-  --blob-opacity: 0.55;
-  --grain-opacity: 0.05;
-  color-scheme: dark;
+  --bg: #e2dedb;          /* parchment */
+  --surface: #cdc6be;     /* bone cream (cards) */
+  --ink: #1d1d1b;         /* ink black */
+  --muted: #69645f;       /* charcoal (metadata) */
+  --accent: #c03f13;      /* ember orange: the only accent */
+  --on-accent: #e2dedb;
+  --rule: rgb(29 29 27 / 0.85);
+  --rule-faint: rgb(29 29 27 / 0.07);  /* background column rules */
+  --banner-bg: #1d1d1b;
+  --banner-fg: #e2dedb;
+  --shadow-card: rgb(29 29 27 / 0.2) -4px 4px 6px;
+  --grain-opacity: 0.07;
+  --grain-invert: 1;      /* grain tile is white noise; invert it to dark specks on paper */
+  color-scheme: light;
 }
 
-:root[data-theme="light"] {
-  --bg: #f5f6fb;
-  --surface: #eceef6;
-  --ink: #0a0b12;
-  --muted: #5b6078;
-  --accent: #d61f78;
-  --accent-2: #2346d8;
-  --accent-soft: rgb(255 140 196 / 0.55);
-  --rule: #d9dce8;
-  --deco: rgb(10 11 18 / 0.14);
-  --poly-a: #6f8dff;
-  --poly-b: #ff6fb3;
-  --poly-base: #f5f6fb;
-  --line-a: #2f55ff;
-  --line-b: #e5267f;
-  --line-mix: 100%;
-  --line-width: 1.25;
-  --poly-opacity: 1;
-  --blob-opacity: 0.6;
-  --grain-opacity: 0.06;
-  color-scheme: light;
+:root[data-theme="dark"] {
+  --bg: #1d1d1b;
+  --surface: #2a2927;
+  --ink: #e2dedb;
+  --muted: #a39d96;
+  --accent: #d9542a;
+  --on-accent: #1d1d1b;
+  --rule: rgb(226 222 219 / 0.7);
+  --rule-faint: rgb(226 222 219 / 0.05);
+  --banner-bg: #e2dedb;
+  --banner-fg: #1d1d1b;
+  --shadow-card: rgb(0 0 0 / 0.45) -4px 4px 6px;
+  --grain-opacity: 0.05;
+  --grain-invert: 0;
+  color-scheme: dark;
 }

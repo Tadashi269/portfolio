@@ -1,17 +1,95 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import { site } from '../data/site';
+
+const links = [
+  { href: '/#about', label: 'About' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#toolkit', label: 'Toolkit' },
+  { href: '/#contact', label: 'Correspondence' },
+];
 ---
 
-<header class="fixed inset-x-0 top-0 z-40">
-  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-8">
-    <a href="/" class="font-display text-lg tracking-tight text-ink" aria-label={`${site.name}, home`}>
-      {site.name}<span class="text-accent">.</span>
+<header class="site-header sticky top-0 z-40 rule-bottom bg-bg">
+  <div class="mx-auto grid max-w-[90rem] grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 py-2.5 sm:px-8">
+    <p class="label text-ink">{site.locationShort}</p>
+    <a href="/" class="mid text-center text-lg leading-none text-ink sm:text-xl" aria-label={`${site.name}, home`}>
+      {site.name}
     </a>
-    <nav class="flex items-center gap-5 sm:gap-8">
-      <a href="/#about" data-jump="about" class="label link-underline hidden hover:text-ink sm:inline">About</a>
-      <a href="/#contact" data-jump="contact" class="label link-underline hover:text-ink">Contact</a>
+    <div class="flex items-center justify-end gap-1 sm:gap-2">
       <ThemeToggle />
-    </nav>
+      <button
+        id="menu-open"
+        type="button"
+        class="grid size-9 place-items-center text-ink transition-colors hover:text-accent"
+        aria-label="Open menu"
+        aria-controls="site-menu"
+        aria-expanded="false"
+      >
+        <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
+
+<div id="site-menu" class="site-menu banner" hidden>
+  <div class="mx-auto flex h-full max-w-[90rem] flex-col px-4 sm:px-8">
+    <div class="flex items-center justify-between border-b border-current/40 py-2.5">
+      <p class="label !text-current">Contents</p>
+      <button id="menu-close" type="button" class="grid size-9 place-items-center hover:text-accent" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true">
+          <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+      </button>
+    </div>
+    <nav class="flex flex-1 flex-col justify-center" aria-label="Sections">
+      <ol>
+        {links.map((l, i) => (
+          <li class="border-b border-current/25">
+            <a href={l.href} class="group flex items-baseline gap-4 py-3 sm:gap-8" data-menu-link>
+              <span class="label !text-current/60 w-8">{String(i + 1).padStart(2, '0')}</span>
+              <span class="display text-[clamp(2.5rem,9vw,7rem)] transition-colors group-hover:text-accent">{l.label}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <ul class="flex flex-wrap gap-6 py-6">
+      <li><a class="link" href={`mailto:${site.email}`}>{site.email}</a></li>
+      {site.socials.map((s) => (
+        <li><a class="link" href={s.href} target="_blank" rel="noopener">{s.label}</a></li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<script>
+  const menu = document.getElementById('site-menu');
+  const openBtn = document.getElementById('menu-open');
+  const closeBtn = document.getElementById('menu-close');
+
+  function setOpen(open: boolean) {
+    if (!menu || !openBtn) return;
+    menu.hidden = !open;
+    openBtn.setAttribute('aria-expanded', String(open));
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    (open ? closeBtn : openBtn)?.focus();
+  }
+  openBtn?.addEventListener('click', () => setOpen(true));
+  closeBtn?.addEventListener('click', () => setOpen(false));
+  menu?.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu && !menu.hidden) setOpen(false);
+  });
+</script>
+
+<style>
+  .site-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    overflow-y: auto;
+  }
+</style>

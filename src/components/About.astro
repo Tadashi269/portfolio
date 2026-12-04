@@ -2,20 +2,19 @@
 import { site } from '../data/site';
 ---
 
-<section data-scene id="about" data-title="About" aria-labelledby="about-heading">
-  <div class="mx-auto grid w-full max-w-6xl gap-4 px-4 sm:gap-10 sm:px-8 md:grid-cols-12">
-    <div class="md:col-span-4">
-      <p class="label" data-reveal>02 — About</p>
-    </div>
-    <div class="md:col-span-8">
-      <h2 id="about-heading" class="display text-[clamp(2rem,min(5.5vw,8vh),4.25rem)] text-ink" data-reveal>
-        {site.about.heading}
-      </h2>
-      {site.about.paragraphs.map((p) => (
-        <p class="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-muted first-of-type:mt-6 first-of-type:text-ink sm:mt-6 sm:text-lg sm:first-of-type:mt-10" data-reveal>
-          {p}
-        </p>
+<section id="about" data-section="About" aria-labelledby="about-heading" class="mx-auto max-w-[90rem] px-4 sm:px-8">
+  <div class="flex items-baseline justify-between border-b border-rule py-3">
+    <h2 id="about-heading" class="label text-ink">{site.about.heading}</h2>
+    <p class="label">Nº 02</p>
+  </div>
+  <div class="grid gap-10 py-10 sm:py-14 lg:grid-cols-2 lg:gap-16">
+    <div class="columns-1 gap-10 md:columns-2 lg:columns-1 xl:columns-2" data-reveal>
+      {site.about.paragraphs.map((p, i) => (
+        <p class={`mb-5 text-lg leading-relaxed ${i === 0 ? 'dropcap' : ''}`}>{p}</p>
       ))}
     </div>
+    <p class="display text-[clamp(2.75rem,6.4vw,6.5rem)] text-ink lg:border-l lg:border-rule lg:pl-12" data-reveal>
+      {site.role} based in <span class="text-accent">{site.locationShort}.</span>
+    </p>
   </div>
 </section>

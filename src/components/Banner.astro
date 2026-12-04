@@ -1,0 +1,34 @@
+---
+/* Full-width ink display banner: one huge line of type, edge to edge. */
+interface Props {
+  text: string;
+  kicker?: string;
+  meta?: string;
+  /** font size in vw: tune per word length so the line fills the width */
+  size?: number;
+  /** largest font size in px once fitted */
+  max?: number;
+}
+const { text, kicker, meta, size = 14, max } = Astro.props;
+---
+
+<div class="banner overflow-hidden" role="presentation">
+  <div class="mx-auto max-w-[90rem] px-4 text-center sm:px-8">
+    {(kicker || meta) && (
+      <div class="flex justify-between gap-4 text-left border-b border-current/30 py-2 text-[0.72rem] uppercase tracking-[0.1em]">
+        <span>{kicker}</span>
+        <span>{meta}</span>
+      </div>
+    )}
+    <p class="display banner-line inline-block whitespace-nowrap" data-fit={max ?? ''} style={`font-size: min(${size}vw, ${size * 14.4}px)`} aria-hidden="true">
+      {text}
+    </p>
+  </div>
+</div>
+
+<style>
+  .banner-line {
+    line-height: 0.75;
+    padding: 0.11em 0 0.03em;
+  }
+</style>

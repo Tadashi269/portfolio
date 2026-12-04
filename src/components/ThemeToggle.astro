@@ -1,10 +1,10 @@
 <button
   id="theme-toggle"
   type="button"
-  class="grid size-9 place-items-center rounded-full border border-rule text-ink transition-colors hover:border-ink"
+  class="grid size-9 place-items-center text-ink transition-colors hover:text-accent"
   aria-label="Toggle dark mode"
 >
-  <svg viewBox="0 0 24 24" class="size-4" aria-hidden="true">
+  <svg viewBox="0 0 24 24" class="size-[18px]" aria-hidden="true">
     <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5" />
     <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
   </svg>
@@ -13,8 +13,8 @@
 <script>
   const btn = document.getElementById('theme-toggle');
   const root = document.documentElement;
-  // Dark is the default look; light only when chosen
-  const isDark = () => root.dataset.theme !== 'light';
+  // Paper (light) is the default look; ink (dark) only when chosen
+  const isDark = () => root.dataset.theme === 'dark';
 
   btn?.addEventListener('click', () => {
     const next = isDark() ? 'light' : 'dark';

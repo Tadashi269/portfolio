@@ -7,14 +7,12 @@ interface Props {
 const { projects } = Astro.props;
 ---
 
-<section data-scene id="work" data-title="Work" aria-labelledby="work-heading">
-  <div class="mx-auto w-full max-w-6xl px-4 sm:px-8">
-    <div class="flex items-end justify-between border-b border-rule pb-4" data-reveal>
-      <h2 id="work-heading" class="display text-[clamp(1.85rem,min(5vw,7vh),3.75rem)] text-ink">Selected work</h2>
-      <p class="label">{projects.length} {projects.length === 1 ? 'project' : 'projects'}</p>
-    </div>
-    <ul data-reveal>
-      {projects.slice(0, 5).map((p, i) => <ProjectCard project={p} index={i} />)}
-    </ul>
+<section id="work" data-section="All work" aria-labelledby="work-heading" class="mx-auto max-w-[90rem] px-4 pb-16 sm:px-8 sm:pb-24">
+  <div class="flex items-end justify-between gap-4 border-b border-rule pb-4 pt-12 sm:pt-16">
+    <h2 id="work-heading" class="display text-[clamp(3rem,10vw,9rem)] text-ink">All work!</h2>
+    <p class="label pb-2">Nº 03 · {projects.length} {projects.length === 1 ? 'project' : 'projects'}</p>
   </div>
+  <ul class="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
+  </ul>
 </section>

@@ -1,28 +1,28 @@
 ---
 import { site } from '../data/site';
-const year = new Date().getFullYear();
 ---
 
-<section data-scene id="contact" data-title="Contact" aria-labelledby="contact-heading">
-  <div class="mx-auto flex h-full w-full max-w-6xl flex-col justify-center px-4 sm:px-8">
-    <p class="label" data-reveal>Contact</p>
-    <h2 id="contact-heading" class="display mt-6 text-[clamp(2.25rem,min(8vw,11vh),6rem)] text-ink" data-reveal>
-      Let's build<br /><em class="text-gradient">something good.</em>
-    </h2>
-    <a
-      href={`mailto:${site.email}`}
-      class="link-underline mt-10 self-start font-display text-[clamp(1.25rem,3vw,2rem)] text-ink"
-      data-reveal
-    >
-      {site.email} <span aria-hidden="true">→</span>
-    </a>
-    <div class="mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-rule pt-6" data-reveal>
-      <ul class="flex gap-6">
+<section id="contact" data-section="Correspondence" aria-labelledby="contact-heading" class="rule-top">
+  <div class="mx-auto grid max-w-[90rem] gap-10 px-4 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-16">
+    <div data-reveal>
+      <p class="label">Nº 05</p>
+      <h2 id="contact-heading" class="gothic mt-3 text-[clamp(3.25rem,7vw,7rem)] leading-[0.85] text-ink">Correspondence</h2>
+      <p class="mt-6 max-w-[40ch] text-lg leading-relaxed">
+        Internships, projects, or a question about something I built: letters are always answered.
+      </p>
+    </div>
+    <div class="flex flex-col justify-end lg:border-l lg:border-rule lg:pl-12" data-reveal>
+      <a href={`mailto:${site.email}`} class="link mid break-all text-[clamp(1.4rem,3vw,2.4rem)] text-ink">{site.email}</a>
+      <ul class="mt-8 border-t border-rule">
         {site.socials.map((s) => (
-          <li><a href={s.href} class="label link-underline hover:text-ink" target="_blank" rel="noopener">{s.label} ↗</a></li>
+          <li class="border-b border-rule">
+            <a href={s.href} class="flex justify-between py-2.5 transition-colors hover:text-accent" target="_blank" rel="noopener">
+              <span class="label !text-current">{s.label}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </li>
         ))}
       </ul>
-      <p class="label">© {year} {site.name}</p>
     </div>
   </div>
 </section>
